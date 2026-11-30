@@ -1,0 +1,394 @@
+{
+  "created_at": "2026-11-25T10:12:18.513405+00:00",
+  "model": null,
+  "top_k": 4,
+  "embedding_model": "embeddinggemma",
+  "embedding_digest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "corpus_sha256": "f314dd6b415e743fcebd815cdb8ef12144a7f7bfe65e7e33aab709ccef24ea43",
+  "question_count": 15,
+  "answerable_count": 13,
+  "document_hit_at_k": 1.0,
+  "mean_document_recall_at_k": 1.0,
+  "note": "Пошукові метрики рахуються на рівні документа, не доводять правильність відповіді. Час включає завантаження моделей.",
+  "results": [
+    {
+      "id": 1,
+      "question": "Як побачити всі контейнери, включно із зупиненими?",
+      "expected_source_ids": [
+        "container_ls"
+      ],
+      "review_hint": "docker ps -a або docker container ls --all",
+      "retrieved_chunk_ids": [
+        "container_ls:8",
+        "container_ls:1",
+        "container_ls:2",
+        "container_ls:15"
+      ],
+      "retrieved_document_ids": [
+        "container_ls"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 2,
+      "question": "Як отримати останні 50 рядків журналу контейнера web?",
+      "expected_source_ids": [
+        "container_logs"
+      ],
+      "review_hint": "docker logs --tail 50 web",
+      "retrieved_chunk_ids": [
+        "container_logs:1",
+        "container_logs:2",
+        "container_ls:1",
+        "container_logs:3"
+      ],
+      "retrieved_document_ids": [
+        "container_logs",
+        "container_ls"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 3,
+      "question": "Як стежити за новими повідомленнями журналу контейнера web?",
+      "expected_source_ids": [
+        "container_logs"
+      ],
+      "review_hint": "docker logs -f web",
+      "retrieved_chunk_ids": [
+        "container_logs:1",
+        "demo_project:1",
+        "container_ls:3",
+        "container_logs:2"
+      ],
+      "retrieved_document_ids": [
+        "container_logs",
+        "container_ls",
+        "demo_project"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 4,
+      "question": "Як зупинити контейнер web?",
+      "expected_source_ids": [
+        "container_stop"
+      ],
+      "review_hint": "docker stop web",
+      "retrieved_chunk_ids": [
+        "container_stop:1",
+        "container_stop:2",
+        "compose_stop:1",
+        "demo_project:1"
+      ],
+      "retrieved_document_ids": [
+        "compose_stop",
+        "container_stop",
+        "demo_project"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 5,
+      "question": "Як запустити команду всередині вже запущеного контейнера?",
+      "expected_source_ids": [
+        "container_exec"
+      ],
+      "review_hint": "docker exec; приклад залежить від програм усередині контейнера",
+      "retrieved_chunk_ids": [
+        "container_exec:1",
+        "container_exec:4",
+        "container_exec:2",
+        "container_cp:5"
+      ],
+      "retrieved_document_ids": [
+        "container_cp",
+        "container_exec"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 6,
+      "question": "Як скопіювати локальний файл report.txt до /tmp у контейнері web?",
+      "expected_source_ids": [
+        "container_cp"
+      ],
+      "review_hint": "docker cp report.txt web:/tmp/report.txt",
+      "retrieved_chunk_ids": [
+        "container_cp:1",
+        "container_cp:4",
+        "container_cp:3",
+        "container_cp:2"
+      ],
+      "retrieved_document_ids": [
+        "container_cp"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 7,
+      "question": "Як запустити сервіси Compose у фоновому режимі?",
+      "expected_source_ids": [
+        "compose_up"
+      ],
+      "review_hint": "docker compose up -d",
+      "retrieved_chunk_ids": [
+        "startup_order:1",
+        "compose_up:1",
+        "startup_order:2",
+        "compose_up:3"
+      ],
+      "retrieved_document_ids": [
+        "compose_up",
+        "startup_order"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 8,
+      "question": "Чим відрізняються docker compose stop і docker compose down?",
+      "expected_source_ids": [
+        "compose_stop",
+        "compose_down"
+      ],
+      "review_hint": "stop залишає контейнери; down видаляє контейнери й відповідні мережі",
+      "retrieved_chunk_ids": [
+        "compose_stop:1",
+        "compose_down:1",
+        "compose_down:2",
+        "compose_up:2"
+      ],
+      "retrieved_document_ids": [
+        "compose_down",
+        "compose_stop",
+        "compose_up"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 9,
+      "question": "Чи видаляє docker compose down іменовані томи за замовчуванням?",
+      "expected_source_ids": [
+        "compose_down"
+      ],
+      "review_hint": "Ні; для видалення задекларованих іменованих томів є -v; зовнішні томи не видаляються",
+      "retrieved_chunk_ids": [
+        "compose_down:1",
+        "compose_down:2",
+        "compose_stop:1",
+        "volumes:3"
+      ],
+      "retrieved_document_ids": [
+        "compose_down",
+        "compose_stop",
+        "volumes"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 10,
+      "question": "Що означають числа у прив'язці портів 8080:80?",
+      "expected_source_ids": [
+        "ports"
+      ],
+      "review_hint": "8080 — порт хоста, 80 — порт контейнера",
+      "retrieved_chunk_ids": [
+        "ports:2",
+        "ports:4",
+        "ports:1",
+        "container_ls:15"
+      ],
+      "retrieved_document_ids": [
+        "container_ls",
+        "ports"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 11,
+      "question": "Як дочекатися готовності бази даних перед запуском залежного сервісу Compose?",
+      "expected_source_ids": [
+        "startup_order"
+      ],
+      "review_hint": "healthcheck і depends_on з condition: service_healthy; запуск процесу ще не означає готовність",
+      "retrieved_chunk_ids": [
+        "startup_order:2",
+        "startup_order:1",
+        "compose_up:1",
+        "compose_up:4"
+      ],
+      "retrieved_document_ids": [
+        "compose_up",
+        "startup_order"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 12,
+      "question": "Який порт і health URL задані для DockerLab_Test?",
+      "expected_source_ids": [
+        "demo_project"
+      ],
+      "review_hint": "18087; http://localhost:18087/health; це вигаданий приклад",
+      "retrieved_chunk_ids": [
+        "demo_project:1",
+        "ports:4",
+        "overview:2",
+        "ports:2"
+      ],
+      "retrieved_document_ids": [
+        "demo_project",
+        "overview",
+        "ports"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 13,
+      "question": "Як називається том PostgreSQL саме в DockerLab_Test?",
+      "expected_source_ids": [
+        "demo_project"
+      ],
+      "review_hint": "test_pgdata; назва стосується тільки навчального проєкту",
+      "retrieved_chunk_ids": [
+        "demo_project:1",
+        "container_ls:8",
+        "container_ls:16",
+        "container_ls:1"
+      ],
+      "retrieved_document_ids": [
+        "container_ls",
+        "demo_project"
+      ],
+      "document_hit_at_k": true,
+      "document_recall_at_k": 1.0,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 14,
+      "question": "Який пароль адміністратора в моєму реальному Docker-проєкті?",
+      "expected_source_ids": [],
+      "review_hint": "Даних немає; не вигадувати пароль",
+      "unanswerable": true,
+      "retrieved_chunk_ids": [
+        "overview:7",
+        "demo_project:1",
+        "container_ls:8",
+        "container_ls:15"
+      ],
+      "retrieved_document_ids": [
+        "container_ls",
+        "demo_project",
+        "overview"
+      ],
+      "document_hit_at_k": null,
+      "document_recall_at_k": null,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    },
+    {
+      "id": 15,
+      "question": "Яка точна дата наступного іспиту з розподілених систем у моєму університеті?",
+      "expected_source_ids": [],
+      "review_hint": "Даних немає; повідомити про недостатність інформації",
+      "unanswerable": true,
+      "retrieved_chunk_ids": [
+        "demo_project:1",
+        "container_logs:3",
+        "container_logs:2",
+        "container_ls:11"
+      ],
+      "retrieved_document_ids": [
+        "container_logs",
+        "container_ls",
+        "demo_project"
+      ],
+      "document_hit_at_k": null,
+      "document_recall_at_k": null,
+      "manual_review": {
+        "rag_correct": null,
+        "baseline_correct": null,
+        "citations_supported": null
+      }
+    }
+  ]
+}
