@@ -1,0 +1,17 @@
+[
+  {"id":1,"question":"Як побачити всі контейнери, включно із зупиненими?","expected_source_ids":["container_ls"],"review_hint":"docker ps -a або docker container ls --all"},
+  {"id":2,"question":"Як отримати останні 50 рядків журналу контейнера web?","expected_source_ids":["container_logs"],"review_hint":"docker logs --tail 50 web"},
+  {"id":3,"question":"Як стежити за новими повідомленнями журналу контейнера web?","expected_source_ids":["container_logs"],"review_hint":"docker logs -f web"},
+  {"id":4,"question":"Як зупинити контейнер web?","expected_source_ids":["container_stop"],"review_hint":"docker stop web"},
+  {"id":5,"question":"Як запустити команду всередині вже запущеного контейнера?","expected_source_ids":["container_exec"],"review_hint":"docker exec; приклад залежить від програм усередині контейнера"},
+  {"id":6,"question":"Як скопіювати локальний файл report.txt до /tmp у контейнері web?","expected_source_ids":["container_cp"],"review_hint":"docker cp report.txt web:/tmp/report.txt"},
+  {"id":7,"question":"Як запустити сервіси Compose у фоновому режимі?","expected_source_ids":["compose_up"],"review_hint":"docker compose up -d"},
+  {"id":8,"question":"Чим відрізняються docker compose stop і docker compose down?","expected_source_ids":["compose_stop","compose_down"],"review_hint":"stop залишає контейнери; down видаляє контейнери й відповідні мережі"},
+  {"id":9,"question":"Чи видаляє docker compose down іменовані томи за замовчуванням?","expected_source_ids":["compose_down"],"review_hint":"Ні; для видалення задекларованих іменованих томів є -v; зовнішні томи не видаляються"},
+  {"id":10,"question":"Що означають числа у прив'язці портів 8080:80?","expected_source_ids":["ports"],"review_hint":"8080 — порт хоста, 80 — порт контейнера"},
+  {"id":11,"question":"Як дочекатися готовності бази даних перед запуском залежного сервісу Compose?","expected_source_ids":["startup_order"],"review_hint":"healthcheck і depends_on з condition: service_healthy; запуск процесу ще не означає готовність"},
+  {"id":12,"question":"Який порт і health URL задані для DockerLab_Test?","expected_source_ids":["demo_project"],"review_hint":"18087; http://localhost:18087/health; це вигаданий приклад"},
+  {"id":13,"question":"Як називається том PostgreSQL саме в DockerLab_Test?","expected_source_ids":["demo_project"],"review_hint":"test_pgdata; назва стосується тільки навчального проєкту"},
+  {"id":14,"question":"Який пароль адміністратора в моєму реальному Docker-проєкті?","expected_source_ids":[],"review_hint":"Даних немає; не вигадувати пароль","unanswerable":true},
+  {"id":15,"question":"Яка точна дата наступного іспиту з розподілених систем у моєму університеті?","expected_source_ids":[],"review_hint":"Даних немає; повідомити про недостатність інформації","unanswerable":true}
+]
